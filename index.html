@@ -912,13 +912,13 @@ footer .sig{font-family:var(--serif);font-size:1.2rem;font-style:italic}
 
   <section class="section" id="grupo-5">
     <div class="round">
-      <div class="round-head"><h2>Qual é o seu grupo?</h2></div>
+      <div class="round-head"><h2>Grupo</h2></div>
       <div class="groups" id="groups5"></div>
       <p class="gnow" id="gnow5" aria-live="polite"></p>
     </div>
   </section>
 
-  <div id="decisao5-locked" class="round"><p class="locked-msg">Escolham o grupo acima para ver a tarefa.</p></div>
+  <div id="decisao5-locked"></div>
   <section class="section hidden" id="tarefa-5">
     <div class="round" id="tarefa5-area"></div>
   </section>
@@ -1524,104 +1524,89 @@ const BASE5 = "ligeira-sul-modulo-5";
 const NGROUPS5 = 3;
 
 const RETRO5 = [
-  `Num fim de tarde, Beatriz, Diego e Tiago pararam para olhar para trás. Nos últimos meses, a Ligeira viu entregadores se acidentarem e adoecerem, vizinhos pedirem para dormir, um cliente migrar aos poucos para a entrega elétrica e uma rotatividade que não para. Cada crise foi resolvida na hora, por quem estava na sala e tinha pressa. Ninguém sabia dizer, antes de cada decisão, quem decide o quê e como.`,
-  `Diego resumiu. <span class="say">“Não falta boa vontade. Falta regra escrita para cada área.”</span>`,
-  `Os três decidiram contratar uma consultoria ESG para escrever essas regras e pediram cotação ao mercado. Voltaram três propostas, cada uma organizada em governança, meio ambiente e relação com as pessoas.`
+  `Beatriz, Diego e Tiago buscaram uma consultoria ESG no mercado. Há três propostas sobre a mesa.`
 ];
 const INTRO5 = [
-  `A Ligeira fatura R$ 4,7 milhões por ano e tem R$ 400 mil em caixa. Cada proposta enfrenta os problemas da empresa em governança, meio ambiente e pessoas, e oferece uma oportunidade que vai além deles. O preço de cada proposta inclui tudo o que ela entrega, inclusive os profissionais externos que contrata. Os percentuais são calculados sobre o faturamento. Todos os valores são ilustrativos.`
+  `A Ligeira fatura R$ 4,7 milhões por ano e tem R$ 400 mil em caixa.`
 ];
 
 const FAT5 = 4700; /* faturamento em R$ mil */
 
-const PROB5 = {
-  "Governança":"Problema. Decisões tomadas na hora, sem regra escrita por área, e um acordo de sócios que não diz com clareza como se decide.",
-  "Meio ambiente":"Problema. Frota 100% a combustão e um cliente que responde por 40% da receita migrando, bairro a bairro, para a entrega elétrica.",
-  "Pessoas":"Problema. Entregadores sem limite de jornada e sob a pressão do cronômetro, sem apoio durante o trabalho, e rotatividade de 15% ao mês.",
-  "Oportunidade":"O que a proposta oferece além dos problemas atuais, e que pode trazer benefício ao negócio."
-};
 
 /* itens: [descrição, ano 1, ano 2 em diante], em R$ mil */
 const P5 = [
   { n:1, nome:"Alicerce Consultoria", tag:"Proposta básica",
-    resumo:"Escreve as cinco políticas e revisa os documentos dos sócios. A execução fica com a equipe da Ligeira.",
+    resumo:"Mede onde a Ligeira está e escreve as regras nos três pilares. A execução fica com a equipe da Ligeira.",
     prazo:"3 meses", horas:"60 horas dos sócios e gestores no primeiro ano (5 por mês)", pagto:"2 parcelas, na assinatura e na entrega",
-    quem:"A consultoria entrega os textos. Beatriz e Diego implantam.",
-    promessa:"As cinco políticas escritas e publicadas em 90 dias.",
+    quem:"A consultoria entrega o diagnóstico e os textos. Beatriz e Diego implantam.",
+    promessa:"Diagnóstico e políticas escritas e publicadas em 90 dias.",
     pilares:[
-      { nome:"Governança", itens:[
-        ["Cinco políticas escritas, uma por área (contratação e remuneração, decisão entre sócios, finanças e alçadas, compras e conflito de interesses, e tecnologia e propriedade intelectual)",28,0],
-        ["Revisão do contrato social e do acordo de sócios por advogado societário, com as regras de decisão e de saída",14,0],
-        ["Treinamento único de 4 horas para sócios e gestores nas cinco políticas",6,0],
-        ["Revisão anual das políticas",0,8] ]},
-      { nome:"Meio ambiente", itens:[
-        ["Inventário de emissões dos escopos 1 e 2 (galpão, escritório e energia)",8,3],
-        ["Mapa dos bairros da Lume com Entrega Limpa e levantamento de fornecedores de veículos elétricos",6,0] ]},
-      { nome:"Pessoas", itens:[
-        ["Política de jornada máxima no aplicativo, com alerta ao entregador, configurada pela equipe de Diego",5,0],
-        ["Pesquisa única de escuta com entregadores e empregados",5,0] ]},
-      { nome:"Oportunidade", itens:[
-        ["Kit comercial ESG, com respostas padronizadas a questionários ESG de clientes e licitações e uma página ESG no site da Ligeira",12,3] ]}
+      { nome:"Ambiental", foco:"Saber o tamanho do próprio impacto.", itens:[
+        ["Primeiro inventário de emissões, energia e resíduos da operação",8,3],
+        ["Política ambiental curta, com os compromissos da empresa",4,0],
+        ["Dois ou três indicadores ambientais para acompanhar, numa planilha simples",3,0] ]},
+      { nome:"Social", foco:"Dizer por escrito o que a empresa garante a quem trabalha com ela.", itens:[
+        ["Política de pessoas para empregados e entregadores (jornada, segurança, conduta e remuneração)",8,0],
+        ["Regras do canal de denúncias, com proteção a quem denuncia",3,0],
+        ["Uma pesquisa de escuta com empregados e entregadores",5,0] ]},
+      { nome:"Governança", foco:"Definir quem decide o quê, e como.", itens:[
+        ["Revisão do contrato social e do acordo de sócios por advogado societário",14,0],
+        ["Políticas por área (finanças, compras e conflito de interesses, tecnologia)",18,0],
+        ["Matriz de alçadas, que define quem aprova até qual valor",4,0],
+        ["Treinamento de 4 horas para sócios e gestores",6,0],
+        ["Revisão anual das políticas",0,8] ]}
     ],
-    nao:["treinamento contínuo","auditoria","veículos elétricos","pontos de apoio"] },
+    nao:["acompanhamento depois da entrega","metas","auditoria","qualquer investimento em frota, benefícios ou mudanças no aplicativo"] },
 
   { n:2, nome:"Meridiano ESG", tag:"Proposta intermediária",
-    resumo:"Escreve as cinco políticas com manual e fluxos de aprovação, mede as emissões da operação inteira, testa veículos elétricos num bairro e revisa as regras que o aplicativo impõe a quem entrega.",
+    resumo:"Escreve as regras, transforma o diagnóstico em metas e acompanha a implantação por um ano.",
     prazo:"6 meses de implantação e mais 12 de acompanhamento", horas:"240 horas dos sócios e gestores no primeiro ano (20 por mês)", pagto:"12 parcelas mensais",
-    quem:"A consultoria coordena a implantação, com um gestor da Ligeira responsável por cada frente.",
-    promessa:"Rotatividade de entregadores de 15% para 12% ao mês em 12 meses.",
+    quem:"A consultoria coordena a implantação, com um gestor da Ligeira responsável por cada pilar.",
+    promessa:"Metas anuais nos três pilares, com resultados medidos e apresentados aos sócios a cada trimestre.",
     pilares:[
-      { nome:"Governança", itens:[
-        ["Cinco políticas escritas, com manual e fluxos de aprovação",28,8],
-        ["Matriz de alçadas (quem aprova até qual valor), implantada na planilha financeira",5,0],
-        ["Revisão e redação formal do contrato social e do acordo de sócios, com as regras de decisão e de saída",14,0] ]},
-      { nome:"Meio ambiente", itens:[
-        ["Inventário de emissões dos escopos 1, 2 e 3, incluindo a frota terceirizada",14,8],
-        ["Piloto de 60 dias com 6 bicicletas elétricas de carga em um bairro plano de Joinville (locação, seguro, recarga e medição)",15,0],
-        ["Plano de transição da frota, com metas por bairro e por cidade",10,0] ]},
-      { nome:"Pessoas", itens:[
-        ["Política de jornada máxima, com bloqueio no aplicativo e regra de transição de renda",8,0],
-        ["Revisão do cronômetro e do sistema de avaliação do aplicativo",10,0],
-        ["Psicóloga para o galpão, 6 horas por semana",15,15],
-        ["Projeto de pontos de apoio para entregadores, com cotação de imóveis em Joinville, Blumenau e no litoral",6,0],
-        ["Treinamento de 16 horas para líderes e gestores",5,3],
-        ["Pesquisa semestral de escuta com entregadores",8,8] ]},
-      { nome:"Oportunidade", itens:[
-        ["Investimento social privado na vizinhança. Programa de formação de jovens do entorno do galpão para trabalhar na triagem e nas entregas, com uma turma por ano",20,12] ]}
+      { nome:"Ambiental", foco:"Transformar o diagnóstico em metas e rotina.", itens:[
+        ["Inventário completo de emissões, incluindo a frota terceirizada",14,8],
+        ["Metas ambientais anuais e plano de ação para atingi-las",10,0],
+        ["Acompanhamento trimestral dos indicadores ambientais",6,6] ]},
+      { nome:"Social", foco:"Fazer as regras sobre pessoas funcionarem no dia a dia.", itens:[
+        ["Política de pessoas, com procedimentos e responsáveis",10,3],
+        ["Canal de denúncias operado por empresa externa, com relatório trimestral",8,8],
+        ["Pesquisa semestral de escuta e plano de ação a partir dela",10,10],
+        ["Treinamento de 16 horas para líderes e gestores",5,3] ]},
+      { nome:"Governança", foco:"Pôr as regras em prática e acompanhar se estão sendo seguidas.", itens:[
+        ["Revisão e redação do contrato social e do acordo de sócios",14,0],
+        ["Políticas por área, com manual e fluxos de aprovação",28,8],
+        ["Matriz de alçadas implantada na rotina financeira",5,0],
+        ["Reunião trimestral de sócios com pauta, indicadores e ata",6,6],
+        ["Acompanhamento da consultoria durante 12 meses",12,12] ]}
     ],
-    nao:["veículos elétricos além do piloto","aluguel, reforma e operação dos pontos de apoio","o efeito do bloqueio de jornada e da revisão do cronômetro sobre a receita e sobre o bônus da Lume"] },
+    nao:["verificação externa","conselho","auditoria","qualquer investimento que as metas exigirem"] },
 
   { n:3, nome:"Prisma Governança e Impacto", tag:"Proposta premium",
-    resumo:"Prepara a Ligeira para receber um investidor institucional ou, mais adiante, abrir o capital. Organiza as contas, cria um conselho consultivo, monta o dossiê para a auditoria de um investidor e leva meio ambiente e pessoas ao essencial.",
+    resumo:"Faz o que a intermediária faz e leva os números para fora, com verificação externa, conselho, auditoria e relatório.",
     prazo:"12 meses", horas:"360 horas dos sócios e gestores no primeiro ano (30 por mês)", pagto:"12 parcelas mensais",
     quem:"Equipe da consultoria no galpão, com reunião quinzenal com Beatriz, Diego e Tiago.",
-    promessa:"Dossiê de documentos para a auditoria de um investidor (contratos, políticas, contas auditadas e inventário de emissões verificado) pronto em 12 meses.",
+    promessa:"Primeiro relatório de sustentabilidade da Ligeira, com dados verificados por terceiro, publicado em 12 meses.",
     pilares:[
-      { nome:"Governança", itens:[
-        ["Oito políticas escritas, com manual, fluxos e auditoria interna. As cinco básicas e mais três (segurança do entregador, meio ambiente e proteção de dados pessoais)",32,10],
-        ["Reescrita do contrato social e do acordo de sócios, com regras para a entrada de um investidor",20,0],
-        ["Organização financeira para auditoria (plano de contas, fechamento mensal e orçamento anual)",12,0],
-        ["Diretor financeiro em tempo parcial, um dia a cada quinze dias",24,24],
-        ["Auditoria externa anual das demonstrações financeiras",15,15],
-        ["Conselho consultivo com dois membros externos, sem voto, reunião a cada dois meses e parecer sobre decisões acima de R$ 150 mil, registrado em ata",18,18],
-        ["Mapa de riscos e controles internos",10,4],
-        ["Dossiê de documentos para a auditoria de um investidor",12,5] ]},
-      { nome:"Meio ambiente", itens:[
-        ["Inventário de emissões dos escopos 1, 2 e 3, com verificação externa",18,8],
-        ["Piloto de 90 dias com 12 bicicletas elétricas de carga, num bairro plano de Joinville e no centro de Blumenau (locação, seguro, recarga e medição)",26,0],
-        ["Plano de transição da frota e contrato-modelo de locação para negociar com a Lume",10,0],
-        ["Relatório anual de sustentabilidade, sem verificação externa",5,5] ]},
-      { nome:"Pessoas", itens:[
-        ["Política de jornada máxima, com bloqueio no aplicativo e regra de transição de renda",8,0],
-        ["Revisão completa do aplicativo (cronômetro, avaliação e distribuição de corridas)",18,0],
-        ["Pesquisa semestral de escuta com entregadores",8,8],
+      { nome:"Ambiental", foco:"Números verificados por terceiro e publicados.", itens:[
+        ["Inventário completo de emissões, com verificação externa",18,8],
+        ["Metas ambientais anuais e plano de ação para atingi-las",10,0],
+        ["Capítulo ambiental do relatório anual de sustentabilidade",5,5] ]},
+      { nome:"Social", foco:"Prestar contas sobre pessoas a quem está fora da empresa.", itens:[
+        ["Política de pessoas, com procedimentos e responsáveis",10,3],
+        ["Canal de denúncias operado por empresa externa, com relatório ao conselho",8,8],
+        ["Pesquisa semestral de escuta e plano de ação a partir dela",10,10],
         ["Treinamento de 16 horas para líderes e gestores",5,3],
-        ["Projeto de pontos de apoio para entregadores",6,0] ]},
-      { nome:"Oportunidade", itens:[
-        ["Avaliação de impacto e plano para a certificação de Empresa B",15,4],
-        ["Apoio na montagem de pedidos de crédito com taxa reduzida para a compra de veículos elétricos",10,0] ]}
+        ["Capítulo social do relatório anual de sustentabilidade",5,5] ]},
+      { nome:"Governança", foco:"Olhos de fora sobre as decisões e as contas.", itens:[
+        ["Contrato social e acordo de sócios reescritos, com regras para a entrada de um investidor",20,0],
+        ["Políticas por área, com manual, fluxos e auditoria interna",32,10],
+        ["Conselho consultivo com dois membros externos, reunião a cada dois meses, registrada em ata",18,18],
+        ["Auditoria externa anual das demonstrações financeiras",15,15],
+        ["Diretor financeiro em tempo parcial, um dia a cada quinze dias",24,24],
+        ["Mapa de riscos e controles internos",10,4] ]}
     ],
-    nao:["veículos elétricos além do piloto","aluguel, reforma e operação dos pontos de apoio","o efeito do bloqueio de jornada e da revisão do aplicativo sobre a receita e sobre o bônus da Lume","custos jurídicos e financeiros da entrada de um investidor"] }
+    nao:["qualquer investimento que as metas exigirem","custos jurídicos e financeiros da entrada de um investidor"] }
 ];
 
 const sum5 = (it,k) => it.reduce((a,x)=>a+x[k],0);
@@ -1646,7 +1631,7 @@ function renderTexto5(){
     </div>
     ${p.pilares.map(pl=>`<div class="pilar">
       <div class="it h"><span>${pl.nome}</span><span>Ano 1</span><span>Ano 2+</span></div>
-      <p class="prob">${PROB5[pl.nome]}</p>
+      <p class="prob">${pl.foco}</p>
       ${pl.itens.map(i=>`<div class="it"><span>${i[0]}</span><span data-l="Ano 1">${rs5(i[1])}</span><span data-l="Ano 2+">${rs5(i[2])}</span></div>`).join("")}
       <div class="it sub"><span>Subtotal de ${pl.nome.toLowerCase()}</span><span data-l="Ano 1">${rs5(sum5(pl.itens,1))}</span><span data-l="Ano 2+">${rs5(sum5(pl.itens,2))}</span></div>
     </div>`).join("")}
@@ -1660,10 +1645,9 @@ function renderTexto5(){
     <tbody>
       <tr><th>Preço no ano 1</th>${P5.map(p=>`<td>${rp5(tot5(p,1))}</td>`).join("")}</tr>
       <tr><th>Preço do ano 2 em diante</th>${P5.map(p=>`<td>${rp5(tot5(p,2))}</td>`).join("")}</tr>
-      <tr><th>Governança, ano 1</th>${P5.map(p=>`<td>${rp5(sum5(p.pilares[0].itens,1))}</td>`).join("")}</tr>
-      <tr><th>Meio ambiente, ano 1</th>${P5.map(p=>`<td>${rp5(sum5(p.pilares[1].itens,1))}</td>`).join("")}</tr>
-      <tr><th>Pessoas, ano 1</th>${P5.map(p=>`<td>${rp5(sum5(p.pilares[2].itens,1))}</td>`).join("")}</tr>
-      <tr><th>Oportunidade, ano 1</th>${P5.map(p=>`<td>${rp5(sum5(p.pilares[3].itens,1))}</td>`).join("")}</tr>
+      <tr><th>Ambiental, ano 1</th>${P5.map(p=>`<td>${rp5(sum5(p.pilares[0].itens,1))}</td>`).join("")}</tr>
+      <tr><th>Social, ano 1</th>${P5.map(p=>`<td>${rp5(sum5(p.pilares[1].itens,1))}</td>`).join("")}</tr>
+      <tr><th>Governança, ano 1</th>${P5.map(p=>`<td>${rp5(sum5(p.pilares[2].itens,1))}</td>`).join("")}</tr>
       <tr><th>Prazo</th>${P5.map(p=>`<td>${p.prazo}</td>`).join("")}</tr>
       <tr><th>Tempo da equipe</th>${P5.map(p=>`<td>${p.horas}</td>`).join("")}</tr>
       <tr><th>Pagamento</th>${P5.map(p=>`<td>${p.pagto}</td>`).join("")}</tr>
@@ -1683,7 +1667,7 @@ function renderGroups5(){
     renderGroups5(); renderTexto5(); renderTarefa5();
     const alvo = document.getElementById("tarefa-5"); if(alvo) alvo.scrollIntoView();
   }));
-  document.getElementById("gnow5").textContent = group5 ? `Vocês estão trabalhando como Grupo ${group5} e defendem a Proposta ${group5}.` : "";
+  document.getElementById("gnow5").textContent = "";
   document.getElementById("tarefa-5").classList.toggle("hidden", !group5);
   document.getElementById("decisao5-locked").classList.toggle("hidden", !!group5);
 }
@@ -1693,7 +1677,7 @@ function renderTarefa5(){
   if(!group5){ area.innerHTML=""; return; }
   const p = P5[(group5-1) % P5.length];
   area.innerHTML = `<div class="task"><p class="mes4">Grupo ${group5}</p>
-    <p><b>Vocês defendem a Proposta ${p.n}, da ${p.nome}.</b> Sua tarefa é convencer os três sócios e os outros dois grupos de que ela é a melhor escolha para a Ligeira.</p></div>`;
+    <p><b>Proposta ${p.n} · ${p.nome}</b></p></div>`;
 }
 
 renderTexto5();
